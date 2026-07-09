@@ -1,0 +1,14 @@
+customer:
+  registered: "Customer registered successfully"
+  not-found: "Customer not found"
+  already-exists: "The document is already registered"
+
+wallet:
+  recharged: "Recharge completed successfully"
+  insufficient-balance: "Insufficient balance"
+  balance-retrieved: "Balance retrieved successfully"
+
+payment:
+  initiated: "A confirmation code has been sent to your email"
+  confirmed: "Payment confirmed successfully"
+  token-invalid: "Invalid or expired token"

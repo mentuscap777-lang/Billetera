@@ -1,0 +1,126 @@
+{
+  "info": {
+    "name": "ChamoBilletera",
+    "description": "Endpoints collection for the ChamoBilletera API (virtual wallet).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Register customer",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/customers/register",
+          "host": ["{{base_url}}"],
+          "path": ["api", "customers", "register"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"document\": \"123456789\",\n  \"fullName\": \"John Doe\",\n  \"email\": \"john@email.com\",\n  \"phone\": \"3001234567\"\n}"
+        },
+        "description": "Registers a new customer. All fields are required and the document must be unique."
+      }
+    },
+    {
+      "name": "2. Recharge wallet",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/wallet/recharge",
+          "host": ["{{base_url}}"],
+          "path": ["api", "wallet", "recharge"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"document\": \"123456789\",\n  \"phone\": \"3001234567\",\n  \"amount\": 50000.00\n}"
+        },
+        "description": "Adds balance to the wallet. The document + phone pair must exist and the amount must be greater than 0."
+      }
+    },
+    {
+      "name": "3. Start payment",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/wallet/pay",
+          "host": ["{{base_url}}"],
+          "path": ["api", "wallet", "pay"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"document\": \"123456789\",\n  \"phone\": \"3001234567\",\n  \"amount\": 15000.00\n}"
+        },
+        "description": "Starts the payment. Generates a 6-digit token, sends it by email and returns a sessionId. It does not subtract the balance yet."
+      }
+    },
+    {
+      "name": "4. Confirm payment",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/wallet/confirm-payment",
+          "host": ["{{base_url}}"],
+          "path": ["api", "wallet", "confirm-payment"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"sessionId\": \"paste-the-sessionId-here\",\n  \"token\": \"paste-the-token-here\"\n}"
+        },
+        "description": "Confirms the payment with the sessionId and the token that arrived by email. Here the balance is subtracted."
+      }
+    },
+    {
+      "name": "5. Check balance",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/wallet/balance?document=123456789&phone=3001234567",
+          "host": ["{{base_url}}"],
+          "path": ["api", "wallet", "balance"],
+          "query": [
+            {
+              "key": "document",
+              "value": "123456789"
+            },
+            {
+              "key": "phone",
+              "value": "3001234567"
+            }
+          ]
+        },
+        "description": "Checks the current balance of a customer's wallet."
+      }
+    }
+  ]
+}

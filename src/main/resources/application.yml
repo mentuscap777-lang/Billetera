@@ -1,0 +1,4 @@
+# Only sets the active profile so it is easier to deploy.
+spring:
+  profiles:
+    active: dev
